@@ -5,10 +5,10 @@ Split the unattributed cost of a shared Kubernetes cluster across the namespaces
 ## What it does
 
 Reads OpenCost allocation data and applies one of four split methods to the shared cost pool:
-- Proportional: weighted by measured consumption
-- Equal: split evenly per namespace
-- Weighted: by revenue, headcount, or custom weights
-- None: baseline (no split, shows the unattributed total)
+- even: split evenly per namespace
+- usage: weighted by measured consumption
+- weights: by revenue, headcount, or custom weights from a CSV
+- direct: baseline (no split, shows the unattributed total)
 
 Outputs per-namespace result and a paste-ready report line.
 
@@ -21,16 +21,18 @@ Outputs per-namespace result and a paste-ready report line.
 
 ## CLI usage
 
-    ocost-splitter --input allocation.json --method proportional
-    ocost-splitter --input allocation.json --method equal --report
+    ocost-splitter --file allocation.json --method usage
+    ocost-splitter --file allocation.json --method even --report
 
 ## Flags
 
-- --input: path to OpenCost allocation JSON
-- --method: split method (proportional, equal, weighted, none)
-- --weights: path to weights CSV (for weighted method)
+- --file: path to OpenCost allocation JSON (instead of calling the API)
+- --url: OpenCost base URL (default: http://localhost:9090)
+- --method: split method, even, usage, weights or direct (default: usage)
+- --weights: path to weights CSV for the weights method
 - --report: one paste-ready summary line
 - --json: machine-readable output
+- --max-unattributed: fail if unattributed cost exceeds this share of the total, for CI (default: 0, off)
 
 ## Exit codes
 
@@ -48,4 +50,4 @@ Outputs per-namespace result and a paste-ready report line.
 ## Related
 
 - Article 17: "K8s Cost: The 30 Percent No Tag Can Split"
-- XERJ Corpus Hub: not yet selected
+- XERJ Corpus Hub: corpus live on the hub, whole repository at a pinned commit, agreed 2026-10-29
